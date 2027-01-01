@@ -1,0 +1,233 @@
+---
+title: "Caso Práctico: Diseño de un Proyecto de Análisis de Datos Deportivos"
+subtitle: "Programación y Análisis de Datos Deportivos, Máster en Análisis de Datos Deportivos"
+author: "Ivan Liu Chang"
+date: "2027-01-01"
+date-format: "DD/MM/YYYY"
+lang: es
+format:
+  html:
+    toc: false
+    number-sections: false
+    embed-resources: true
+    css: golf_report.css
+    theme: flatly
+---
+
+## 1. Título del caso práctico
+
+Golf Analytics: Identificación de los factores determinantes del rendimiento y optimización del hándicap mediante análisis de datos.
+
+## 2. Objetivo del análisis
+
+¿Qué factores técnicos y estadísticos tienen mayor influencia en el rendimiento de un golfista y cómo podemos utilizar los datos para identificar oportunidades de mejora y reducir su hándicap?
+
+### Objetivos específicos
+
+- Identificar las estadísticas que presentan una mayor relación con el resultado final de una vuelta.
+
+- Analizar las fortalezas y debilidades de cada jugador en las distintas áreas del juego.
+
+- Comparar el rendimiento entre diferentes vueltas, campos y tipos de hoyo.
+
+- Detectar qué situaciones generan una mayor pérdida de golpes respecto al rendimiento esperado.
+
+- Estimar la evolución del rendimiento mediante modelos predictivos, si la cantidad y calidad de datos lo permiten.
+
+- Traducir los resultados en recomendaciones de entrenamiento basadas en evidencias.
+
+### Relevancia en el contexto deportivo
+
+El golf no depende exclusivamente de la distancia de golpeo. La precisión, el juego corto, el putting y la gestión estratégica del campo también condicionan el número de golpes. Un análisis estructurado permite dejar atrás las percepciones subjetivas —por ejemplo, pensar que el principal problema es el driving— y comprobar con datos qué áreas están teniendo un impacto real en el resultado. El enfoque puede ayudar tanto a jugadores amateurs como a entrenadores a priorizar el trabajo técnico y estratégico.
+
+## 3. Datos necesarios
+
+Se construiría una base de datos a partir de registros de vueltas de golf, estadísticas de rendimiento y variables contextuales. La unidad de análisis podría ser cada hoyo de cada vuelta, lo que permitiría estudiar el rendimiento con mayor detalle que utilizando únicamente el resultado total.
+
+| Categoría | Variables principales | Utilidad |
+| --- | --- | --- |
+| Identificación | Jugador, fecha, campo, vuelta y número de hoyo | Organizar y relacionar los registros. |
+| Resultado | Golpes por hoyo, par del hoyo y score total | Medir el rendimiento global. |
+| Driving | Distancia de salida, fairway alcanzado y precisión | Evaluar distancia y control desde el tee. |
+| Approach | Green en regulación (GIR), distancia al hoyo y resultado del approach | Medir la eficacia de los golpes de aproximación. |
+| Putting | Putts por hoyo, distancia del primer putt y putts por vuelta | Analizar el rendimiento sobre el green. |
+| Juego corto | Scrambling, bunker saves y golpes alrededor del green | Evaluar la capacidad de recuperación. |
+| Contexto | Dificultad del hoyo, tipo de hoyo, viento y temperatura | Interpretar el resultado según las condiciones. |
+| Rendimiento global | Hándicap, score diferencial y medias históricas | Estudiar la evolución del jugador. |
+
+### Fuentes de información
+
+- Ficheros CSV y Excel con estadísticas de jugadores y registros de vueltas.
+
+- APIs de plataformas de estadísticas de golf, siempre que estén disponibles y sus condiciones permitan el uso de los datos.
+
+- Web scraping de páginas públicas de resultados, respetando sus condiciones de uso y las restricciones técnicas aplicables.
+
+- Registros manuales de vueltas de golf, por ejemplo, tarjetas de resultados completadas por el jugador.
+
+- Datos GPS y dispositivos de seguimiento de golpes, cuando el jugador disponga de ellos.
+
+### Formatos esperados
+
+Los datos podrían recibirse en CSV o Excel para tablas de resultados y estadísticas, JSON para respuestas de APIs y SQL para el almacenamiento estructurado. Se definiría un identificador común de jugador, vuelta y hoyo para facilitar la integración.
+
+## 4. Transformaciones y limpieza
+
+Antes de realizar cualquier análisis sería necesario comprobar la calidad, coherencia y completitud de los datos. Esta fase es fundamental para evitar que los errores de registro condicionen las conclusiones.
+
+### Problemas que se anticipan
+
+- Valores nulos en estadísticas de determinados hoyos o vueltas.
+
+- Registros duplicados de jugadores, fechas o resultados.
+
+- Formatos inconsistentes en fechas, distancias y unidades de medida.
+
+- Diferencias en los nombres o identificadores de jugadores y campos.
+
+- Errores de introducción manual, como resultados imposibles o valores fuera de rango.
+
+- Diferencias entre vueltas de 9 y 18 hoyos, o entre campos con características distintas.
+
+### Técnicas de preparación
+
+- Pandas para importar, revisar, limpiar y transformar los datos en Python.
+
+- Tratamiento de valores ausentes, distinguiendo entre datos no registrados y valores realmente iguales a cero.
+
+- Eliminación o resolución de duplicados mediante claves de jugador, fecha, vuelta y hoyo.
+
+- Normalización de formatos, unidades y categorías.
+
+- Validación de rangos y reglas de negocio, por ejemplo, coherencia entre el par y los golpes registrados.
+
+### Feature engineering: creación de nuevas variables
+
+A partir de las variables originales se crearían indicadores derivados que faciliten la interpretación:
+
+- Porcentaje de fairways alcanzados.
+
+- Porcentaje de greens en regulación (GIR).
+
+- Media de putts por hoyo y por vuelta.
+
+- Golpes respecto al par, tanto por hoyo como por vuelta.
+
+- Rendimiento separado en pares 3, pares 4 y pares 5.
+
+- Diferencia entre el resultado real y el resultado esperado, cuando exista una referencia adecuada.
+
+## 5. Análisis y herramientas
+
+El análisis se desarrollaría de forma progresiva: primero se describirían los datos, después se explorarían las relaciones entre variables y finalmente se valorarían modelos de segmentación o predicción. La selección de técnicas dependería del volumen, la calidad y la representatividad de los datos disponibles.
+
+| Método | Aplicación en el proyecto | Resultado esperado |
+| --- | --- | --- |
+| Estadística descriptiva | Media, mediana, desviación típica, mínimos, máximos y percentiles. | Describir el perfil de rendimiento. |
+| Análisis exploratorio (EDA) | Distribuciones, valores atípicos y patrones por jugador, campo y hoyo. | Comprender la estructura de los datos. |
+| Correlaciones | Estudiar asociaciones entre GIR, putts, precisión, distancia y score. | Detectar relaciones que merecen investigación. |
+| Regresión | Estimar asociaciones entre variables explicativas y resultado. | Cuantificar relaciones, controlando variables cuando sea posible. |
+| Clustering | Agrupar jugadores según sus indicadores de rendimiento. | Identificar perfiles y estilos de juego. |
+| Machine Learning | Explorar modelos para estimar resultados de futuras vueltas. | Obtener predicciones y evaluar su utilidad. |
+| Validación | Separar datos de entrenamiento y prueba y utilizar métricas apropiadas. | Comprobar la capacidad de generalización. |
+
+### Herramientas y librerías
+
+- Python: pandas y NumPy para tratamiento de datos; matplotlib y seaborn para visualización; scikit-learn para clustering, regresión y evaluación de modelos.
+
+- SQL: almacenamiento estructurado, consultas y combinación de tablas.
+
+- Jupyter Notebook o Positron: entorno de trabajo para documentar y desarrollar el análisis.
+
+- Quarto: generación de informes reproducibles.
+
+### Ejemplo de segmentación de perfiles
+
+Mediante un algoritmo de clustering se podrían identificar grupos de jugadores con características similares. A modo ilustrativo, podrían aparecer perfiles como los siguientes:
+
+- Jugadores con gran distancia de salida, pero poca precisión.
+
+- Jugadores con buena precisión desde el tee, aunque con dificultades en los golpes de aproximación.
+
+- Jugadores con buen juego corto y capacidad de recuperación alrededor del green.
+
+- Jugadores cuyo rendimiento está especialmente condicionado por el número de putts.
+
+Estos grupos no se asumirían de antemano como resultados; serían perfiles hipotéticos que el análisis podría confirmar, matizar o descartar.
+
+## 6. Visualización y comunicación
+
+Los resultados se presentarían mediante un dashboard interactivo y un informe reproducible. El objetivo sería que un jugador o entrenador pudiera interpretar rápidamente el rendimiento y localizar las áreas prioritarias de mejora.
+
+| Visualización | Qué permitiría observar |
+| --- | --- |
+| Matriz de correlación (heatmap) | Relaciones entre las estadísticas y el resultado final. |
+| Diagrama de dispersión (scatter plot) | Relación entre distancia de salida y precisión, o entre GIR y score. |
+| Boxplot | Distribución de golpes en pares 3, 4 y 5, y detección de valores atípicos. |
+| Heatmap por hoyo | Hoyo a hoyo, zonas o situaciones donde el jugador obtiene peores resultados. |
+| Gráfico de evolución temporal | Cambios en hándicap, score y métricas de rendimiento a lo largo de las vueltas. |
+| Radar chart | Comparación de fortalezas y debilidades en driving, approach, juego corto y putting. |
+
+### Presentación de resultados
+
+Se utilizaría Quarto para generar un informe HTML reproducible que integre explicaciones, tablas, gráficos y resultados. Como complemento, se diseñaría un dashboard interactivo para filtrar por jugador, fecha, campo o tipo de hoyo. La comunicación priorizaría conclusiones accionables: qué área del juego merece atención y qué evidencia respalda esa recomendación.
+
+## 7. Gestión del proyecto
+
+### Organización del código y los datos
+
+El proyecto se organizaría en carpetas separadas para distinguir los datos originales, los datos procesados, el código, los cuadernos de análisis y los informes. Se mantendría una copia inalterada de los datos originales para garantizar la trazabilidad.
+
+```text
+golf_analytics/
+│
+├── data/
+│   ├── raw/
+│   └── processed/
+│
+├── notebooks/
+│   ├── 01_exploratory_analysis.ipynb
+│   ├── 02_data_cleaning.ipynb
+│   └── 03_predictive_models.ipynb
+│
+├── src/
+│   ├── data_collection.py
+│   ├── cleaning.py
+│   ├── features.py
+│   ├── analysis.py
+│   ├── visualizations.py
+│   └── models.py
+│
+├── reports/
+│   └── golf_report.qmd
+│
+├── logs/
+├── requirements.txt
+├── .gitignore
+└── README.md
+```
+
+
+### Control de versiones: Git y GitHub
+
+- Crear un repositorio Git para mantener el historial del proyecto.
+
+- Registrar los cambios mediante commits descriptivos.
+
+- Utilizar ramas para desarrollar y probar nuevas funcionalidades sin afectar a la versión principal.
+
+- Documentar en README.md el objetivo, la estructura, los requisitos y los pasos de ejecución.
+
+- Evitar subir datos personales o sensibles y, cuando proceda, excluir ficheros pesados o derivados mediante .gitignore.
+
+### Gestión de errores y logs
+
+- Utilizar bloques try/except para controlar errores previsibles durante la lectura y transformación de datos.
+
+- Implementar el módulo logging de Python para registrar eventos, advertencias y errores.
+
+- Guardar logs con fecha, nivel de severidad y descripción del problema.
+
+- Comprobar la calidad de los datos antes de ejecutar los modelos.
+
+- Documentar los errores detectados y las decisiones tomadas para resolverlos.

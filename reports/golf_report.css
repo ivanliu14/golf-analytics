@@ -1,0 +1,32 @@
+
+/* Estilo de informe académico, inspirado en la presentación del Word de referencia. */
+:root { --ink: #202b3a; --muted: #596575; --accent: #2879a8; }
+html { background: #fff; }
+body {
+  color: var(--ink);
+  background: #fff;
+  font-family: "Aptos", "Calibri", "Arial", sans-serif;
+  font-size: 11pt;
+  line-height: 1.48;
+}
+#quarto-content { max-width: 900px; margin: 0 auto; }
+main.content { padding-top: 1.2rem; padding-bottom: 3rem; }
+.quarto-title-block { border-bottom: 1px solid #d8dee6; padding-bottom: 1.2rem; margin-bottom: 2rem; }
+.quarto-title h1.title { color: var(--ink); font-size: 25pt; line-height: 1.15; font-weight: 700; margin-bottom: .65rem; }
+.quarto-title .subtitle { color: var(--muted); font-size: 13pt; margin-top: .5rem; }
+.quarto-title-meta { color: var(--muted); font-size: 11pt; }
+h2 { color: var(--ink); font-size: 17pt; font-weight: 700; margin-top: 1.8rem; margin-bottom: .65rem; border-bottom: 1px solid #d8dee6; padding-bottom: .25rem; }
+h3 { color: var(--ink); font-size: 12.5pt; font-weight: 700; margin-top: 1.15rem; margin-bottom: .35rem; }
+p { margin: .35rem 0 .75rem; text-align: justify; }
+ul { margin-top: .25rem; margin-bottom: .8rem; padding-left: 1.4rem; }
+li { margin-bottom: .2rem; }
+table { width: 100%; font-size: 9.5pt; border-collapse: collapse; margin: .9rem 0 1.2rem; }
+thead th { background: #eaf1f6; color: var(--ink); font-weight: 700; border-bottom: 2px solid #9aabba; }
+th, td { padding: .48rem .55rem; border: 1px solid #cbd4dd; vertical-align: top; }
+pre { background: #f4f6f8; border: 1px solid #d9e0e7; color: #263445; padding: 1rem; border-radius: 4px; font-size: 9pt; }
+a { color: var(--accent); }
+@media print {
+  body { font-size: 10.5pt; }
+  h2 { break-after: avoid; }
+  table, pre { break-inside: avoid; }
+}
