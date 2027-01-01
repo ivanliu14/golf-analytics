@@ -220,6 +220,8 @@ golf_analytics/
 
 - Evitar subir datos personales o sensibles y, cuando proceda, excluir ficheros pesados o derivados mediante .gitignore.
 
+- Repositorio público del proyecto en GitHub: [Golf Analytics – GitHub](https://github.com/ivanliu14/golf-analytics).
+
 ### Gestión de errores y logs
 
 - Utilizar bloques try/except para controlar errores previsibles durante la lectura y transformación de datos.
